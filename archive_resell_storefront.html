@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE / RESELL — Curated Streetwear & Essentials</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAFAFA;
+            color: #09090B;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Subtle custom scrollbar for horizontal filter strip on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth modal animation */
+        .modal-enter {
+            animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+    <!-- ================= STICKY HEADER ================= -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:h-16 gap-3">
+                
+                <!-- Brand Logo / Title + Mobile DM Button -->
+                <div class="flex items-center justify-between">
+                    <a href="#" class="text-lg sm:text-xl font-extrabold tracking-tighter uppercase flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-black rounded-full inline-block"></span>
+                        ARCHIVE / RESELL
+                    </a>
+                    <!-- Mobile DM Button -->
+                    <a id="header-dm-mobile" href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                       class="sm:hidden inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-black text-white rounded-md hover:bg-zinc-800 transition">
+                        DM / Contact
+                    </a>
+                </div>
+
+                <!-- Search Bar & Desktop DM Button -->
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div class="relative flex-1 sm:w-64 md:w-80">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="search-input" type="text" placeholder="Search brand, item, size..."
+                               class="w-full pl-9 pr-4 py-2 text-sm bg-zinc-100 border border-transparent rounded-md focus:bg-white focus:border-black focus:outline-none transition placeholder:text-zinc-500">
+                    </div>
+                    <a id="header-dm-desktop" href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-black text-white rounded-md hover:bg-zinc-800 transition whitespace-nowrap">
+                        DM / Contact
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        
+        <!-- Intro Banner -->
+        <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 pb-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">Current Inventory</h1>
+                <p class="text-sm text-zinc-500 mt-1">Authentic streetwear, footwear, accessories & electronics. Fast shipping.</p>
+            </div>
+            <div class="text-xs font-medium text-zinc-500 uppercase tracking-wider" id="item-count">
+                Showing 6 items
+            </div>
+        </div>
+
+        <!-- Filter Tabs & Hide Sold Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <!-- Category Tabs -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Hide Sold Items Toggle -->
+            <label class="inline-flex items-center cursor-pointer select-none shrink-0 self-start sm:self-auto">
+                <input id="hide-sold-toggle" type="checkbox" class="sr-only peer">
+                <div class="relative w-10 h-5 bg-zinc-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-black"></div>
+                <span class="ms-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-700">Hide Sold Items</span>
+            </label>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Product cards populated by JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-state" class="hidden py-20 text-center border border-dashed border-zinc-300 rounded-lg bg-white">
+            <p class="text-sm font-semibold text-zinc-900">No items match your search or filters.</p>
+            <p class="text-xs text-zinc-500 mt-1">Try clearing your search or switching categories.</p>
+            <button id="reset-filters-btn" class="mt-4 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-black text-white rounded-md hover:bg-zinc-800 transition">
+                Reset Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-zinc-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between gap-6">
+                <div class="max-w-md">
+                    <p class="text-sm font-extrabold tracking-tighter uppercase">ARCHIVE / RESELL</p>
+                    <p class="text-xs text-zinc-500 mt-2 leading-relaxed">
+                        <strong>Shipping &amp; Policy:</strong> All items are 100% authentic and inspected before shipping. Orders ship within 1–2 business days via tracked parcel. All sales are final—please review sizing and condition notes carefully before purchasing.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-black transition">Instagram</a>
+                    <a href="https://grailed.com" target="_blank" rel="noopener noreferrer" class="hover:text-black transition">Grailed</a>
+                    <a href="https://depop.com" target="_blank" rel="noopener noreferrer" class="hover:text-black transition">Depop</a>
+                    <a href="mailto:orders@archiveresell.com" class="hover:text-black transition">Email</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-zinc-100 text-[11px] text-zinc-400 flex flex-col sm:flex-row justify-between gap-2">
+                <span>&copy; 2026 ARCHIVE / RESELL. All rights reserved.</span>
+                <span>Hosted on GitHub Pages</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= QUICK-VIEW MODAL ================= -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="modal-enter relative w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col md:flex-row">
+            
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="Close modal"
+                    class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 border border-zinc-200 flex items-center justify-center text-zinc-800 hover:bg-black hover:text-white hover:border-black transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Modal Image Side -->
+            <div class="w-full md:w-1/2 bg-zinc-100 relative flex items-center justify-center min-h-[260px] md:min-h-[460px]">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover max-h-[380px] md:max-h-full">
+                <div id="modal-sold-overlay" class="hidden absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center">
+                    <span class="px-5 py-2 bg-black text-white text-sm font-extrabold tracking-[0.2em] uppercase rounded-md shadow-lg">SOLD OUT</span>
+                </div>
+            </div>
+
+            <!-- Modal Details Side -->
+            <div class="w-full md:w-1/2 p-6 sm:p-8 overflow-y-auto flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="modal-brand" class="text-xs font-bold uppercase tracking-widest text-zinc-500"></span>
+                        <span class="text-zinc-300">•</span>
+                        <span id="modal-category" class="text-xs font-medium text-zinc-500"></span>
+                    </div>
+                    <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950"></h2>
+                    
+                    <div class="flex items-baseline gap-3 mt-3">
+                        <span id="modal-price" class="text-2xl font-extrabold text-zinc-950"></span>
+                        <span id="modal-condition-badge" class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded bg-zinc-100 text-zinc-800 border border-zinc-200"></span>
+                    </div>
+
+                    <hr class="my-5 border-zinc-200">
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Description</h3>
+                            <p id="modal-description" class="text-zinc-700 leading-relaxed"></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 bg-zinc-50 p-3.5 rounded-lg border border-zinc-100">
+                            <div>
+                                <h3 class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Size / Spec</h3>
+                                <p id="modal-size" class="text-xs font-semibold text-zinc-900 mt-0.5"></p>
+                            </div>
+                            <div>
+                                <h3 class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Condition Notes</h3>
+                                <p id="modal-condition-notes" class="text-xs font-semibold text-zinc-900 mt-0.5"></p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Shipping Info</h3>
+                            <p id="modal-shipping" class="text-xs text-zinc-600"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 pt-5 border-t border-zinc-200 flex flex-col sm:flex-row gap-3">
+                    <a id="modal-buy-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider bg-black text-white rounded-md hover:bg-zinc-800 transition text-center">
+                        Buy Now
+                    </a>
+                    <a id="modal-dm-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider bg-white text-black border border-zinc-300 rounded-md hover:border-black transition text-center">
+                        Message / Offer
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= INVENTORY & APP LOGIC ================= -->
+    <script>
+        /* =====================================================================
+         * STORE CONFIGURATION
+         * Update these links to point to your Instagram, email, or socials.
+         * ===================================================================== */
+        const STORE_CONFIG = {
+            dmLink: "https://instagram.com", // Replace with your Instagram/X profile or mailto:
+            defaultShipping: "Tracked shipping included ($15 value) within 1–2 business days."
+        };
+
+        /* =====================================================================
+         * PRODUCT INVENTORY ARRAY
+         * Edit this array directly on GitHub to add, update, or mark items sold!
+         *
+         * Fields:
+         *  - id: Unique number
+         *  - title: Item name
+         *  - brand: Brand name
+         *  - category: "Sneakers" | "Apparel" | "Accessories" | "Electronics"
+         *  - size: Size or key spec (e.g., "US 10", "L", "OS", "256GB")
+         *  - price: Number (formatted automatically as $XXX)
+         *  - condition: Short badge text (e.g., "DS / Brand New", "9/10", "Used")
+         *  - conditionNotes: Details on wear, box, tags, etc.
+         *  - sold: true or false
+         *  - image: Direct image URL (leave placeholder URL or link your own hosted photo)
+         *  - description: Full item description for the modal
+         *  - shipping: Shipping note for the modal
+         *  - buyLink: Your Stripe Payment Link, PayPal.me link, or Grailed/Depop listing URL
+         *  - offerLink: Link for the "Message / Offer" button (e.g., mailto: or Instagram DM)
+         * ===================================================================== */
+        const products = [
+            {
+                id: 1,
+                title: "Air Jordan 4 Retro 'Bred Reimagined'",
+                brand: "Jordan Brand",
+                category: "Sneakers",
+                size: "US 10.5",
+                price: 320,
+                condition: "DS / Brand New",
+                conditionNotes: "Deadstock with OG box, hangtag & extra laces.",
+                sold: false,
+                image: "https://placehold.co/800x800/18181b/fafafa?text=AJ4+Bred+Reimagined",
+                description: "Brand new, never tried on. Classic Black/Fire Red/Cement Grey colorway upgraded in full-grain tumbled leather. Purchased directly from retail launch with receipt available upon request.",
+                shipping: "Double-boxed tracked shipping included (1–2 business days).",
+                buyLink: "https://buy.stripe.com/example-aj4",
+                offerLink: "mailto:orders@archiveresell.com?subject=Offer:%20AJ4%20Bred%20Reimagined"
+            },
+            {
+                id: 2,
+                title: "Stüssy 8 Ball Sherpa Fleece Jacket",
+                brand: "Stüssy",
+                category: "Apparel",
+                size: "Large (L)",
+                price: 265,
+                condition: "9/10",
+                conditionNotes: "Worn twice. No flaws, no matting, clean collar.",
+                sold: false,
+                image: "https://placehold.co/800x800/f4f4f5/09090b?text=Stussy+8+Ball+Fleece",
+                description: "Iconic reversible sherpa fleece jacket featuring the oversized 8-ball graphic on the back. Boxy, slightly cropped fit. Measurements: 24\" pit-to-pit, 27\" length.",
+                shipping: "Ships folded in waterproof poly mailer with tracking.",
+                buyLink: "https://buy.stripe.com/example-stussy",
+                offerLink: "mailto:orders@archiveresell.com?subject=Offer:%20Stussy%208%20Ball%20Fleece"
+            },
+            {
+                id: 3,
+                title: "Arc'teryx Bird Head Toque Beanie",
+                brand: "Arc'teryx",
+                category: "Accessories",
+                size: "One Size",
+                price: 85,
+                condition: "DS / Brand New",
+                conditionNotes: "New with original retail tags attached.",
+                sold: false,
+                image: "https://placehold.co/800x800/27272a/ffffff?text=Arcteryx+Toque",
+                description: "Warm, versatile wool/recycled polyester blend toque with the signature embroidered bird logo. Orca (Black/White) colorway. Ideal for winter layering.",
+                shipping: "Fast tracked shipping included.",
+                buyLink: "https://buy.stripe.com/example-beanie",
+                offerLink: "mailto:orders@archiveresell.com?subject=Offer:%20Arcteryx%20Beanie"
+            },
+            {
+                id: 4,
+                title: "Apple AirPods Max — Space Gray",
+                brand: "Apple",
+                category: "Electronics",
+                size: "USB-C / Lightning",
+                price: 380,
+                condition: "9/10",
+                conditionNotes: "Clean ear cushions, Smart Case & original box included.",
+                sold: false,
+                image: "https://placehold.co/800x800/e4e4e7/18181b?text=AirPods+Max",
+                description: "Barely used Space Gray AirPods Max. Active Noise Cancellation and Transparency mode work flawlessly. Battery holds full charge. Fully sanitized and reset for the next owner.",
+                shipping: "Insured, padded tracked shipping included.",
+                buyLink: "https://buy.stripe.com/example-airpods",
+                offerLink: "mailto:orders@archiveresell.com?subject=Offer:%20AirPods%20Max"
+            },
+            {
+                id: 5,
+                title: "New Balance 990v6 'Castlerock Grey'",
+                brand: "New Balance",
+                category: "Sneakers",
+                size: "US 9.5",
+                price: 185,
+                condition: "Used",
+                conditionNotes: "8/10 condition. Light midsole creasing, OG box included.",
+                sold: true,
+                image: "https://placehold.co/800x800/71717a/fafafa?text=NB+990v6+SOLD",
+                description: "Made in USA 990v6 in the timeless Castlerock Grey colorway. Gently worn in rotation for a few months, still loads of life left in the outsole. Clean suede and mesh uppers.",
+                shipping: "Sold — no longer available.",
+                buyLink: "#",
+                offerLink: "#"
+            },
+            {
+                id: 6,
+                title: "Carhartt WIP Detroit Jacket 'Hamilton Brown'",
+                brand: "Carhartt WIP",
+                category: "Apparel",
+                size: "Medium (M)",
+                price: 210,
+                condition: "9/10",
+                conditionNotes: "Lightly broken-in canvas. Zero stains or tears.",
+                sold: false,
+                image: "https://placehold.co/800x800/3f3f46/f4f4f5?text=Carhartt+Detroit+Jacket",
+                description: "Heavyweight organic cotton Dearborn Canvas jacket with corduroy collar and blanket lining. Measurements: 22.5\" pit-to-pit, 26\" back length.",
+                shipping: "Ships within 1–2 business days via tracked parcel.",
+                buyLink: "https://buy.stripe.com/example-carhartt",
+                offerLink: "mailto:orders@archiveresell.com?subject=Offer:%20Carhartt%20Detroit%20Jacket"
+            }
+        ];
+
+        /* =====================================================================
+         * APPLICATION STATE & DOM REFERENCES
+         * ===================================================================== */
+        const CATEGORIES = ["All", "Sneakers", "Apparel", "Accessories", "Electronics"];
+        let activeCategory = "All";
+        let searchQuery = "";
+        let hideSold = false;
+
+        const gridEl = document.getElementById("product-grid");
+        const tabsEl = document.getElementById("category-tabs");
+        const searchInput = document.getElementById("search-input");
+        const hideSoldToggle = document.getElementById("hide-sold-toggle");
+        const emptyStateEl = document.getElementById("empty-state");
+        const itemCountEl = document.getElementById("item-count");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+        // Modal Elements
+        const modalEl = document.getElementById("product-modal");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        // Apply Header DM links from config
+        document.getElementById("header-dm-mobile").href = STORE_CONFIG.dmLink;
+        document.getElementById("header-dm-desktop").href = STORE_CONFIG.dmLink;
+
+        /* =====================================================================
+         * RENDER FUNCTIONS
+         * ===================================================================== */
+        function renderCategoryTabs() {
+            tabsEl.innerHTML = "";
+            CATEGORIES.forEach(category => {
+                const isActive = category === activeCategory;
+                const btn = document.createElement("button");
+                btn.textContent = category;
+                btn.className = `px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full transition whitespace-nowrap border ${
+                    isActive
+                        ? "bg-black text-white border-black"
+                        : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-black"
+                }`;
+                btn.addEventListener("click", () => {
+                    activeCategory = category;
+                    renderCategoryTabs();
+                    renderProducts();
+                });
+                tabsEl.appendChild(btn);
+            });
+        }
+
+        function getFilteredProducts() {
+            const q = searchQuery.trim().toLowerCase();
+            return products.filter(item => {
+                const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+                const matchesSold = !hideSold || !item.sold;
+                const matchesSearch =
+                    !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.brand.toLowerCase().includes(q) ||
+                    item.size.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return matchesCategory && matchesSold && matchesSearch;
+            });
+        }
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
+            gridEl.innerHTML = "";
+
+            itemCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+            if (filtered.length === 0) {
+                gridEl.classList.add("hidden");
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            gridEl.classList.remove("hidden");
+            emptyStateEl.classList.add("hidden");
+
+            filtered.forEach(item => {
+                const card = document.createElement("article");
+                card.className = "group bg-white border border-zinc-200 rounded-xl overflow-hidden cursor-pointer hover:border-black transition-all duration-200 flex flex-col";
+                card.addEventListener("click", () => openModal(item));
+
+                const fallbackImg = `https://placehold.co/800x800/f4f4f5/18181b?text=${encodeURIComponent(item.brand)}`;
+
+                card.innerHTML = `
+                    <div class="relative aspect-square bg-zinc-100 overflow-hidden">
+                        <img src="${item.image}"
+                             alt="${item.title}"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='${fallbackImg}';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${item.sold ? "opacity-60 grayscale" : ""}">
+                        
+                        <!-- Condition Badge -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/95 text-zinc-900 border border-zinc-200 rounded-md shadow-sm">
+                            ${item.condition}
+                        </span>
+
+                        <!-- SOLD Overlay -->
+                        ${item.sold ? `
+                            <div class="absolute inset-0 bg-white/40 flex items-center justify-center">
+                                <span class="px-4 py-1.5 bg-black text-white text-xs font-extrabold tracking-[0.2em] uppercase rounded-md shadow-md">
+                                    SOLD
+                                </span>
+                            </div>
+                        ` : ""}
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                                <span class="truncate">${item.brand}</span>
+                                <span class="shrink-0 text-zinc-700 bg-zinc-100 px-2 py-0.5 rounded">${item.size}</span>
+                            </div>
+                            <h2 class="mt-1.5 text-sm font-bold text-zinc-950 leading-snug line-clamp-2 group-hover:underline decoration-1 underline-offset-2">
+                                ${item.title}
+                            </h2>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <span class="text-base font-extrabold tracking-tight ${item.sold ? "text-zinc-400 line-through" : "text-zinc-950"}">
+                                $${item.price.toLocaleString()}
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 group-hover:text-black transition">
+                                ${item.sold ? "Details →" : "Quick View →"}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                gridEl.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+         * QUICK-VIEW MODAL LOGIC
+         * ===================================================================== */
+        function openModal(item) {
+            const fallbackImg = `https://placehold.co/800x800/f4f4f5/18181b?text=${encodeURIComponent(item.brand)}`;
+            const imgEl = document.getElementById("modal-image");
+            imgEl.src = item.image;
+            imgEl.alt = item.title;
+            imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackImg; };
+
+            document.getElementById("modal-brand").textContent = item.brand;
+            document.getElementById("modal-category").textContent = item.category;
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-price").textContent = `$${item.price.toLocaleString()}`;
+            document.getElementById("modal-condition-badge").textContent = item.condition;
+            document.getElementById("modal-description").textContent = item.description;
+            document.getElementById("modal-size").textContent = item.size;
+            document.getElementById("modal-condition-notes").textContent = item.conditionNotes;
+            document.getElementById("modal-shipping").textContent = item.shipping || STORE_CONFIG.defaultShipping;
+
+            const soldOverlay = document.getElementById("modal-sold-overlay");
+            const buyBtn = document.getElementById("modal-buy-btn");
+            const dmBtn = document.getElementById("modal-dm-btn");
+
+            if (item.sold) {
+                soldOverlay.classList.remove("hidden");
+                buyBtn.textContent = "Sold Out";
+                buyBtn.removeAttribute("href");
+                buyBtn.className = "flex-1 inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider bg-zinc-200 text-zinc-500 rounded-md cursor-not-allowed text-center";
+                dmBtn.textContent = "Inquire Similar";
+                dmBtn.href = STORE_CONFIG.dmLink;
+            } else {
+                soldOverlay.classList.add("hidden");
+                buyBtn.textContent = `Buy Now — $${item.price.toLocaleString()}`;
+                buyBtn.href = item.buyLink || STORE_CONFIG.dmLink;
+                buyBtn.className = "flex-1 inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider bg-black text-white rounded-md hover:bg-zinc-800 transition text-center";
+                dmBtn.textContent = "Message / Offer";
+                dmBtn.href = item.offerLink || STORE_CONFIG.dmLink;
+            }
+
+            modalEl.classList.remove("hidden");
+            modalEl.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modalEl.classList.add("hidden");
+            modalEl.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        /* =====================================================================
+         * EVENT LISTENERS
+         * ===================================================================== */
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        hideSoldToggle.addEventListener("change", (e) => {
+            hideSold = e.target.checked;
+            renderProducts();
+        });
+
+        resetFiltersBtn.addEventListener("click", () => {
+            activeCategory = "All";
+            searchQuery = "";
+            hideSold = false;
+            searchInput.value = "";
+            hideSoldToggle.checked = false;
+            renderCategoryTabs();
+            renderProducts();
+        });
+
+        closeModalBtn.addEventListener("click", closeModal);
+        modalEl.addEventListener("click", (e) => {
+            if (e.target === modalEl) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modalEl.classList.contains("hidden")) {
+                closeModal();
+            }
+        });
+
+        // Initial Render
+        renderCategoryTabs();
+        renderProducts();
+    </script>
+</body>
+</html>
